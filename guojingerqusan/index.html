@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国精二区三_高精度精密制造解决方案_华东精密加工中心</title>
+<meta name="description" content="国精二区三专注高精度精密制造与部件加工，提供定制化工艺方案、质量检测与交付服务，服务华东地区及全国客户。">
+<meta name="keywords" content="国精二区三,高精度精密制造,华东精密加工中心,精密部件加工">
+<link rel="canonical" href="https://www.guojing23.example/">
+<meta property="og:title" content="国精二区三_高精度精密制造解决方案_华东精密加工中心">
+<meta property="og:description" content="国精二区三专注高精度精密制造与部件加工，提供定制化工艺方案、质量检测与交付服务。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-2:#2a7fb8;
+  --accent:#e08a3c;
+  --ink:#12202b;
+  --muted:#52606b;
+  --line:#d9e2e9;
+  --bg:#f4f8fb;
+  --surface:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,32,43,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(31,95,139,.45);outline-offset:2px;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.02em;color:var(--brand);
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo:hover{text-decoration:none;}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.92rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(31,95,139,.28);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:44px;height:44px;cursor:pointer;position:relative;
+}
+.nav-toggle span{
+  position:absolute;left:11px;right:11px;height:2px;background:var(--brand);
+  transition:transform .25s ease,opacity .25s ease;
+}
+.nav-toggle span:nth-child(1){top:14px;}
+.nav-toggle span:nth-child(2){top:21px;}
+.nav-toggle span:nth-child(3){top:28px;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;font-weight:600;font-size:.95rem;color:var(--ink);
+  transition:background .2s ease,color .2s ease;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e9f2f9;color:var(--brand);text-decoration:none;}
+.main-nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0e2c42 0%,#1f5f8b 55%,#2a7fb8 100%);
+  color:#fff;padding:clamp(2.6rem,6vw,5rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,138,60,.35),transparent 42%),
+             radial-gradient(circle at 12% 86%,rgba(255,255,255,.14),transparent 46%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,3rem);line-height:1.28;margin:0 0 1rem;font-weight:800;letter-spacing:.01em;
+}
+.hero h1 .hl{color:#ffc88a;}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:rgba(255,255,255,.9);margin:0 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.82rem 1.5rem;border-radius:999px;font-weight:700;font-size:.97rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .2s ease,color .2s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px);}
+.btn-primary{background:var(--accent);color:#2a1602;box-shadow:0 10px 24px rgba(224,138,60,.4);}
+.btn-primary:hover{background:#f0a04f;color:#2a1602;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5);}
+.btn-ghost:hover{background:#fff;color:var(--brand);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;line-height:1.2;color:#ffd9ae;}
+.hero-stats div span{font-size:.85rem;color:rgba(255,255,255,.82);}
+.hero-visual{
+  border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(6,20,30,.45);
+  border:1px solid rgba(255,255,255,.22);background:#103d5b;
+}
+.hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0;}
+.section-head{max-width:44em;margin:0 auto 2rem;text-align:center;}
+.section-head h2{font-size:clamp(1.45rem,2.6vw,2.05rem);margin:0 0 .7rem;font-weight:800;}
+.section-head p{color:var(--muted);margin:0;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:#e5f0f8;border-radius:999px;padding:.28rem .85rem;margin-bottom:.85rem;
+}
+
+/* features grid */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bcd6e8;}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:.9rem;
+  background:linear-gradient(135deg,#1f5f8b,#2a7fb8);color:#fff;font-weight:800;font-size:1.05rem;
+}
+.card h3{margin:0 0 .5rem;font-size:1.08rem;}
+.card p{margin:0;color:var(--muted);font-size:.95rem;}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:1.8rem;}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.48rem 1.1rem;
+  cursor:pointer;font-size:.9rem;font-weight:600;color:var(--muted);transition:all .2s ease;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand);}
+.filter-btn.active,.filter-btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-row{display:flex;justify-content:center;margin-bottom:1.4rem;}
+.search-box{
+  display:flex;width:min(520px,100%);background:#fff;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;box-shadow:0 4px 14px rgba(18,32,43,.06);
+}
+.search-box input{flex:1;border:0;padding:.78rem 1.2rem;font-size:.95rem;background:transparent;}
+.search-box input:focus{outline:none;}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;padding:0 1.4rem;font-weight:700;cursor:pointer;
+  transition:background .2s ease;
+}
+.search-box button:hover{background:var(--brand-2);}
+.result-note{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:1.2rem;min-height:1.4em;}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.case-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;
+}
+.case-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.case-card.hidden{display:none;}
+.case-card img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.case-body{padding:1.15rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column;gap:.6rem;}
+.tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.05em;
+  color:var(--brand);background:#e5f0f8;border-radius:999px;padding:.18rem .7rem;
+}
+.case-body h3{margin:0;font-size:1.06rem;line-height:1.45;}
+.case-body p{margin:0;color:var(--muted);font-size:.92rem;}
+.case-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.32rem .8rem;cursor:pointer;font-size:.86rem;color:var(--muted);
+  transition:all .2s ease;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent);}
+.like-btn.liked{background:#fdf0e2;border-color:var(--accent);color:#b4651c;font-weight:700;}
+.signals{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:2rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;
+  font-size:.86rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand);}
+.mini-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;transition:border-color .25s ease,box-shadow .25s ease;
+}
+.step:hover{border-color:#bcd6e8;box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.88rem;
+  box-shadow:0 4px 10px rgba(31,95,139,.32);
+}
+.step h3{margin:.4rem 0 .45rem;font-size:1rem;}
+.step p{margin:0;color:var(--muted);font-size:.9rem;}
+
+/* about / quality */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;}
+.about-grid img{border-radius:18px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;}
+.about-text h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:.4rem 0 .8rem;}
+.about-text p{color:var(--muted);margin:0 0 .9rem;}
+.quote-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.6rem;}
+.quote-list li{display:flex;gap:.6rem;font-size:.93rem;color:var(--ink);}
+.quote-list li::before{content:"✓";color:var(--brand);font-weight:800;}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:.8rem;}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1.05rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .chev{transition:transform .25s ease;color:var(--brand);flex:0 0 auto;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.2rem;color:var(--muted);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#1f5f8b,#2a7fb8);color:#fff;border-radius:20px;
+  padding:clamp(1.8rem,4vw,2.8rem);display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;
+  box-shadow:0 18px 40px rgba(31,95,139,.3);
+}
+.cta-band h2{margin:0 0 .4rem;font-size:clamp(1.3rem,2.4vw,1.7rem);}
+.cta-band p{margin:0;color:rgba(255,255,255,.88);font-size:.95rem;}
+
+/* footer */
+.site-footer{background:#0e2534;color:#c6d6e1;padding:2.6rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer p{margin:0 0 .6rem;font-size:.9rem;color:#a9bfcd;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer a{color:#c6d6e1;font-size:.9rem;transition:color .2s ease;}
+.site-footer a:hover{color:#ffc88a;text-decoration:none;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8ba6b6;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,160%);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(6,20,30,.35);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:120;
+}
+.toast.show{transform:translate(-50%,0);}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(8,22,32,.62);display:none;place-items:center;padding:1.2rem;z-index:130;
+}
+.modal-backdrop.show{display:grid;}
+.modal{
+  background:#fff;border-radius:18px;max-width:480px;width:100%;padding:1.6rem;
+  box-shadow:0 26px 60px rgba(6,20,30,.4);animation:pop .28s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{margin:0 0 .6rem;font-size:1.15rem;}
+.modal p{color:var(--muted);font-size:.93rem;margin:0 0 1rem;}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;}
+.modal-actions .btn{padding:.6rem 1.2rem;font-size:.9rem;}
+.btn-solid{background:var(--brand);color:#fff;}
+.btn-solid:hover{background:var(--brand-2);color:#fff;}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line);}
+.btn-line:hover{border-color:var(--brand);color:var(--brand);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 22px rgba(31,95,139,.4);opacity:0;visibility:hidden;transition:all .28s ease;z-index:110;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{max-width:620px;}
+  .features{grid-template-columns:repeat(2,1fr);}
+  .process{grid-template-columns:repeat(2,1fr);}
+  .cases{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(18,32,43,.12);max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px;}
+  .main-nav ul{flex-direction:column;padding:.6rem 4vw 1rem;}
+  .main-nav a{padding:.7rem .8rem;}
+  .features,.process,.cases,.about-grid{grid-template-columns:1fr;}
+  .about-grid{order:1;}
+  .hero-stats{gap:1.1rem;}
+  .cta-band{text-align:left;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"国精二区三",
+  "url":"https://www.guojing23.example/",
+  "description":"国精二区三专注高精度精密制造与部件加工，提供定制化工艺方案、质量检测与交付服务。",
+  "address":{"@type":"PostalAddress","addressLocality":"苏州","addressRegion":"江苏","addressCountry":"CN"},
+  "foundingDate":"2012",
+  "numberOfEmployees":"120",
+  "sameAs":["https://www.guojing23.example/news"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"国精二区三",
+  "url":"https://www.guojing23.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.guojing23.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="国精二区三 首页">
+      <span class="mark" aria-hidden="true">国</span>
+      <span>国精二区三</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#solutions">方案案例</a></li>
+        <li><a href="#workflow">协作流程</a></li>
+        <li><a href="#quality">质量体系</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">高精度精密制造 · 华东交付中心</span>
+        <h1>国精二区三，让<span class="hl">精密制造</span>从图纸走向稳定交付</h1>
+        <p class="lead">国精二区三深耕精密部件加工与高精度工艺开发，围绕材料、公差、表面与批量一致性建立全流程控制，为设备制造、自动化与新能源行业提供可追溯的制造服务。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#solutions">查看方案案例</a>
+          <a class="btn btn-ghost" href="#contact">获取工艺评估</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>±0.005mm</strong><span>稳定加工公差能力</span></div>
+          <div><strong>14年</strong><span>精密制造工艺积累</span></div>
+          <div><strong>98.6%</strong><span>年度一次交检合格率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=80" alt="国精二区三生产车间内的高精度数控加工设备正在加工金属精密部件" loading="eager" width="1200" height="900">
+      </div>
+    </div>
+  </section>
+
+  <section id="capability">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>国精二区三的精密制造能力矩阵</h2>
+        <p>从工艺编码到成品检验，国精二区三以工程化方法降低零件的不确定性，让每一批交付都保持可复现的品质。</p>
+      </div>
+      <div class="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>高精度数控加工</h3>
+          <p>五轴联动与精密车铣复合设备协同作业，针对复杂曲面、深腔结构与薄壁件制定分级加工策略，兼顾精度与效率。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>多材料适配工艺</h3>
+          <p>覆盖铝合金、不锈钢、钛合金、工程塑料与陶瓷复合件，根据材料特性匹配刀具、切削参数与冷却方案。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>表面与热处理</h3>
+          <p>提供阳极氧化、喷砂、钝化、抛光与硬化处理，配合尺寸补偿预判，避免后道工序对成品精度造成回弹影响。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">04</div>
+          <h3>全尺寸检测</h3>
+          <p>三坐标测量、影像仪与轮廓仪联合使用，关键尺寸逐件记录，形成可追溯的检测数据与工艺改进依据。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">05</div>
+          <h3>小批量柔性生产</h3>
+          <p>面向研发验证与中试阶段，支持单件到千件级别快速切换，减少工装更换时间，保障交付节奏。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">06</div>
+          <h3>工程联合评审</h3>
+          <p>在设计早期介入，协助识别加工难点、优化公差分配与装配基准，降低后期返工与改模成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">方案案例</span>
+        <h2>国精二区三的行业解决方案与真实交付场景</h2>
+        <p>按领域筛选或直接搜索关键词，查看国精二区三在不同工况下的精密制造实践。</p>
+      </div>
+
+      <div class="search-row">
+        <form class="search-box" id="searchForm" role="search" aria-label="搜索方案案例">
+          <input type="search" id="searchInput" placeholder="输入领域、材料或工艺关键词，如 钛合金" aria-label="搜索方案案例关键词">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-filter="automation" aria-pressed="false">自动化设备</button>
+        <button class="filter-btn" data-filter="energy" aria-pressed="false">新能源</button>
+        <button class="filter-btn" data-filter="medical" aria-pressed="false">医疗仪器</button>
+        <button class="filter-btn" data-filter="optics" aria-pressed="false">光学检测</button>
+      </div>
+
+      <p class="result-note" id="resultNote" role="status" aria-live="polite">共 6 个方案案例，当前显示全部。</p>
+
+      <div class="cases" id="cases">
+        <article class="case-card" data-cat="automation" data-key="自动化 钛合金 联轴器 精密 夹具">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="国精二区三为自动化设备加工的钛合金精密联轴器组件" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">自动化设备</span>
+            <h3>高速搬运机构钛合金联轴器批量加工</h3>
+            <p>通过分段切削与在线补偿，将同轴度稳定控制在 0.008mm 内，连续三批交付一次通过。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="128" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">128</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 18 天</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-cat="energy" data-key="新能源 铝合金 散热 壳体 精密">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="国精二区三加工的新能源设备铝合金散热壳体精密部件" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">新能源</span>
+            <h3>储能模组铝合金散热壳体精密成型</h3>
+            <p>结合薄壁防变形方案与阳极氧化预处理，散热齿面平整度达到 0.03mm，装配一次到位。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="96" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">96</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 22 天</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-cat="medical" data-key="医疗 仪器 不锈钢 精密 阀体">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="国精二区三为医疗仪器制造的不锈钢精密阀体零件" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">医疗仪器</span>
+            <h3>微流量控制不锈钢阀体高洁净加工</h3>
+            <p>采用无毛刺去工艺与多级清洗流程，内腔粗糙度 Ra0.4，满足仪器长期稳定的流量控制要求。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="74" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">74</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 25 天</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-cat="optics" data-key="光学 检测 铝合金 支架 精密 定位">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="国精二区三加工的光学检测设备精密定位支架" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">光学检测</span>
+            <h3>光学检测平台精密定位支架工艺开发</h3>
+            <p>以基准面统一和应力释放为主线，解决薄壁支架回弹问题，重复定位精度稳定在 0.01mm。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="112" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">112</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 16 天</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-cat="automation" data-key="自动化 工程塑料 导轨 精密 滑块">
+          <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=800&q=80" alt="国精二区三生产的自动化设备工程塑料精密导轨滑块" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">自动化设备</span>
+            <h3>自动化产线工程塑料导轨滑块精密切削</h3>
+            <p>针对塑料回弹与温升变形优化刀具路径，槽宽一致性提升，装配摩擦阻力下降约 15%。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="63" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">63</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 12 天</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-cat="energy" data-key="新能源 钛合金 连接件 精密 表面处理">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="国精二区三交付的新能源设备钛合金精密连接件" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <span class="tag">新能源</span>
+            <h3>钛合金精密连接件表面处理协同交付</h3>
+            <p>加工与钝化工艺并行排产，关键螺纹通止规全检，交付周期较原计划缩短 4 天。</p>
+            <div class="case-meta">
+              <button class="like-btn" type="button" data-likes="87" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="count">87</span></button>
+              <span style="font-size:.82rem;color:var(--muted);">周期 20 天</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="signals" aria-label="页面互动">
+        <button class="mini-btn" type="button" data-state-btn="收藏本页" aria-pressed="false">收藏本页</button>
+        <button class="mini-btn" type="button" id="copyLink">复制链接</button>
+        <button class="mini-btn" type="button" id="shareBtn">分享给同事</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#eaf2f8;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">协作流程</span>
+        <h2>国精二区三的四步交付协作流程</h2>
+        <p>清晰的节点与明确的责任分工，让每一次精密制造合作都可预期、可追踪。</p>
+      </div>
+      <div class="process">
+        <article class="step">
+          <h3>需求澄清</h3>
+          <p>确认图纸版本、关键公差、材料牌号与使用工况，输出加工可行性初步判断。</p>
+        </article>
+        <article class="step">
+          <h3>工艺评审</h3>
+          <p>制定装夹基准、刀具方案与检测计划，识别薄壁、深腔等结构的风险点。</p>
+        </article>
+        <article class="step">
+          <h3>试制验证</h3>
+          <p>首件全尺寸检测并记录数据，必要时调整补偿参数，形成稳定量产工艺。</p>
+        </article>
+        <article class="step">
+          <h3>批量交付</h3>
+          <p>按批次抽检与逐件关键项检测并行，随货提供检测报告与追溯信息。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="eyebrow">质量体系</span>
+          <h2>把精度写进流程，而不是写在承诺里</h2>
+          <p>国精二区三以过程控制为核心，将材料入库、加工参数、检测数据与人员技能纳入统一记录。每一批精密部件都有清晰的工艺路径与检验节点，出现偏差时能够快速定位到具体工序。</p>
+          <p>在长期合作中，我们更看重工艺的可复现性：同一张图纸在第二次、第五次投产时，依然能给出相近的结果，这正是精密制造真正的价值。</p>
+          <ul class="quote-list">
+            <li>关键尺寸逐件检测，非关键尺寸按批次抽检</li>
+            <li>加工参数与检测数据双记录，支持批次追溯</li>
+            <li>设备定期校准与刀具寿命管理并行推进</li>
+            <li>现场 5S 与首件确认制度覆盖全部产线</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80" alt="国精二区三质检工程师使用精密测量设备检测加工完成的关键尺寸" loading="lazy" width="1200" height="900">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于国精二区三精密制造的高频疑问</h2>
+        <p>点击问题即可展开详细解答，帮助你在合作前把关键条件确认清楚。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">国精二区三擅长哪些加工方式？ <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>国精二区三以多轴数控加工为核心，覆盖车铣复合、五轴铣削、精密磨削以及配套的表面处理与清洗工序，能够应对复杂几何结构与严苛公差要求。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">小批量订单是否也能得到重视？ <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。在研发验证与中试阶段，小批量往往决定后续量产质量，国精二区三会为小批量订单配置同等严格的工艺评审与首件检测。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">交付时会提供哪些质量文件？ <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>根据订单约定，可提供首件检测报告、关键尺寸检测记录、材料证明及表面处理说明，帮助客户完成来料检验与内部归档。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何启动一次工艺评估？ <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>准备图纸或三维模型、材料牌号、关键公差与预期批量，与国精二区三的工程团队沟通即可，我们会在两个工作日内给出初步工艺建议与排期判断。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>把图纸交给国精二区三，把精度留在成品里</h2>
+          <p>工作日 9:00–18:00 均可提交需求，工程团队将在一至两个工作日内回复工艺建议与报价区间。</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" id="openModal">提交需求咨询</button>
+          <a class="btn btn-ghost" href="#top" style="border-color:rgba(255,255,255,.6);">回到顶部</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>国精二区三</h3>
+        <p>国精二区三专注高精度精密制造与部件加工，以工程化方法保障精度、一致性与交付节奏。</p>
+        <p>面向设备制造、自动化与新能源客户提供从工艺评审到批量交付的一体化服务。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#solutions">方案案例</a></li>
+          <li><a href="#workflow">协作流程</a></li>
+          <li><a href="#quality">质量体系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务领域</h3>
+        <ul>
+          <li><a href="#solutions">自动化设备精密件</a></li>
+          <li><a href="#solutions">新能源结构件</a></li>
+          <li><a href="#solutions">医疗仪器部件</a></li>
+          <li><a href="#solutions">光学检测支架</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>邮箱：service@guojing23.example</li>
+          <li>电话：0512-8888 6623</li>
+          <li>地址：江苏省苏州市工业园区</li>
+          <li>时间：周一至周五 9:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 国精二区三 精密制造中心</span>
+      <span>高精度精密制造 · 华东精密加工中心 · 精密部件加工</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提交需求咨询</h3>
+    <p>请准备好图纸版本、材料牌号、关键公差与预期批量，提交后国精二区三工程团队将在一至两个工作日内回复。</p>
+    <div class="modal-actions">
+      <button class="btn btn-line" type="button" id="closeModal">稍后再说</button>
+      <button class="btn btn-solid" type="button" id="confirmModal">确认提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 案例筛选 */
+  var filterBtns=Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.case-card'));
+  var resultNote=document.getElementById('resultNote');
+  var searchInput=document.getElementById('searchInput');
+  var searchForm=document.getElementById('searchForm');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk=(currentFilter==='all')||card.getAttribute('data-cat')===currentFilter;
+      var hay=(card.getAttribute('data-key')+' '+card.textContent).toLowerCase();
+      var kwOk=!kw||hay.indexOf(kw)>-1;
+      var show=catOk&&kwOk;
+      card.classList.toggle('hidden',!show);
+      if(show)shown++;
+    });
+    if(kw&&shown===0){
+      resultNote.textContent='没有找到与“'+searchInput.value.trim()+'”相关的方案案例，可尝试其他关键词。';
+    }else if(kw){
+      resultNote.textContent='搜索“'+searchInput.value.trim()+'”，共匹配 '+shown+' 个方案案例。';
+    }else{
+      resultNote.textContent='共 6 个方案案例，当前显示全部。';
+    }
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      currentFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchForm.addEventListener('submit',function(e){e.preventDefault();applyFilter();});
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  Array.prototype.slice.call(document.querySelectorAll('.like-btn')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      var base=parseInt(btn.getAttribute('data-likes'),10);
+      var countEl=btn.querySelector('.count');
+      var next=liked?base+1:base;
+      countEl.textContent=next;
+      if(liked)toast('已为这个国精二区三方案点赞');
+    });
+  });
+
+  /* 收藏 / 复制 / 分享 */
+  Array.prototype.slice.call(document.querySelectorAll('[data-state-btn]')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var active=btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed',active?'true':'false');
+      var label=btn.getAttribute('data-state-btn');
+      btn.textContent=active?'已收藏本页':'收藏本页';
+      toast(active?(label+'成功，可随时取消'):'已取消'+label);
+    });
+  });
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('页面链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('页面链接已复制到剪贴板');}
+      catch(err){toast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    toast('分享提示：可将本页链接转发给同事，共同查看国精二区三方案');
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 咨询弹窗 */
+  var modalBackdrop=document.getElementById('modalBackdrop');
+  document.getElementById('openModal').addEventListener('click',function(){
+    modalBackdrop.classList.add('show');
+    document.getElementById('closeModal').focus();
+  });
+  document.getElementById('closeModal').addEventListener('click',function(){
+    modalBackdrop.classList.remove('show');
+  });
+  document.getElementById('confirmModal').addEventListener('click',function(){
+    modalBackdrop.classList.remove('show');
+    toast('需求已提交，国精二区三工程团队将尽快与您联系');
+  });
+  modalBackdrop.addEventListener('click',function(e){
+    if(e.target===modalBackdrop)modalBackdrop.classList.remove('show');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')modalBackdrop.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections=['capability','solutions','workflow','quality','faq','contact']
+    .map(function(id){return document.getElementById(id);})
+    .filter(Boolean);
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){obs.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
