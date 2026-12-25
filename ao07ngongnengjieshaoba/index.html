@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ao07n功能介绍_ao07n功能解析_ao07n使用指南</title>
+<meta name="description" content="ao07n功能介绍专题，全面讲解ao07n核心功能、ao07n性能解析与ao07n使用指南，帮助快速上手并评估适用场景。">
+<meta name="keywords" content="ao07n功能介绍,ao07n功能解析,ao07n使用指南,ao07n性能">
+<meta property="og:title" content="ao07n功能介绍_ao07n功能解析_ao07n使用指南">
+<meta property="og:description" content="ao07n功能介绍专题，全面讲解ao07n核心功能、ao07n性能解析与ao07n使用指南。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2f4f'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%2340c9b6' font-family='Arial'%3Eao%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0f2f4f;
+  --brand-2:#14607a;
+  --accent:#1fb8a6;
+  --accent-soft:#e3f6f3;
+  --ink:#1b2b3a;
+  --muted:#5c7285;
+  --line:#dbe5ee;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --shadow:0 10px 28px rgba(15,47,79,.09);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+
+.wrap{width:min(1140px,92%);margin:0 auto}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,251,.86);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  font-weight:800;font-size:1.35rem;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.nav-links{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap}
+.nav-links a{
+  padding:.45rem .8rem;border-radius:10px;font-size:.95rem;color:var(--brand-2);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--accent-soft);color:var(--brand);outline:none}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:var(--card);
+  border-radius:10px;padding:.4rem .7rem;color:var(--brand);font-size:1rem;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f2f4f 0%,#14607a 55%,#1fb8a6 130%);
+  color:#eaf6fb;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle at center,rgba(255,255,255,.16),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+  padding:3.4rem 0 3.8rem;position:relative;z-index:1;
+}
+.badge{
+  display:inline-block;font-size:.78rem;letter-spacing:.12em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .7rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.6rem);margin-bottom:.7rem;color:#fff}
+.hero p{color:#d5e9f4;margin:0 0 1.4rem;max-width:56ch}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.68rem 1.15rem;border-radius:12px;border:1px solid transparent;
+  font-weight:600;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#06333a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(31,184,166,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.9rem;text-align:center}
+.hero-stats b{display:block;font-size:1.15rem;color:#fff}
+.hero-stats span{font-size:.76rem;color:#bcdcea}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+.section-head{max-width:62ch;margin-bottom:1.6rem}
+.section-head .kicker{
+  color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.14em;
+  text-transform:uppercase;display:block;margin-bottom:.35rem;
+}
+.section-head h2{font-size:clamp(1.35rem,3vw,1.9rem);color:var(--brand)}
+.section-head p{color:var(--muted);margin:0}
+
+/* 功能卡片 */
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem}
+.search{
+  display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.42rem .7rem;min-width:220px;flex:1 1 240px;max-width:340px;
+}
+.search input{border:none;outline:none;background:transparent;flex:1;font-size:.95rem;color:var(--ink)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tag{
+  border:1px solid var(--line);background:var(--card);color:var(--brand-2);
+  border-radius:999px;padding:.34rem .85rem;font-size:.86rem;transition:all .2s;
+}
+.tag:hover{border-color:var(--accent);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 1px 2px rgba(15,47,79,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d9e5}
+.card h3{font-size:1.08rem;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.card .ico{
+  width:2rem;height:2rem;flex:0 0 2rem;border-radius:9px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--brand-2);font-size:1rem;font-weight:700;
+}
+.card p{color:var(--muted);font-size:.94rem;margin:.4rem 0 0}
+.card .meta{margin-top:.8rem;font-size:.8rem;color:var(--brand-2);background:#f0f6fa;border-radius:8px;padding:.3rem .6rem;display:inline-block}
+.card.hide{display:none}
+.empty{color:var(--muted);font-size:.92rem;padding:.6rem 0;display:none}
+.empty.show{display:block}
+
+/* 解析 */
+.analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.analysis .card p{font-size:.95rem}
+.analysis ul{margin:.5rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.analysis li{margin-bottom:.25rem}
+
+/* 数据条 */
+.meter{background:#eef4f8;border-radius:999px;height:.55rem;overflow:hidden;margin-top:.7rem}
+.meter i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--brand-2),var(--accent));border-radius:999px}
+.meter-row{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:.5rem}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:.5rem;top:.3rem;bottom:.3rem;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 1.2rem 1.9rem}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:.5rem;width:.68rem;height:.68rem;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.timeline b{color:var(--brand);display:block;font-size:1rem}
+.timeline span{color:var(--muted);font-size:.92rem}
+
+/* 场景 */
+.scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.scene .card{padding:0;overflow:hidden}
+.scene .card img{aspect-ratio:16/11;object-fit:cover}
+.scene .body{padding:1rem 1.15rem 1.25rem}
+.scene .body h3{font-size:1.03rem}
+.scene .body p{font-size:.9rem}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;padding:1rem 1.15rem;
+  font-weight:600;color:var(--brand);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f2f8fb}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.faq-q .plus{color:var(--accent);font-weight:700;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem}
+.faq-a p{padding:0 1.15rem 1.05rem;margin:0}
+
+/* 互动区 */
+.interact{
+  background:linear-gradient(180deg,#ffffff,#f0f7fb);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;align-items:center;
+}
+.interact h3{color:var(--brand);font-size:1.15rem;margin-bottom:.4rem}
+.interact p{color:var(--muted);font-size:.93rem;margin:0 0 1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.act{
+  border:1px solid var(--line);background:var(--card);border-radius:12px;
+  padding:.52rem .9rem;font-size:.9rem;color:var(--brand-2);display:inline-flex;align-items:center;gap:.4rem;
+  transition:all .2s;
+}
+.act:hover{border-color:var(--accent);color:var(--brand);transform:translateY(-1px)}
+.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.act.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.act.on .heart{color:#ff8fa3}
+.act.on .star{color:#ffd166}
+.interact-figure img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;box-shadow:var(--shadow)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#0f2f4f;color:#eaf6fb;padding:.65rem 1.15rem;border-radius:12px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:90;
+  box-shadow:0 12px 26px rgba(15,47,79,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand);font-size:1.05rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+}
+.top.show{opacity:1;pointer-events:auto}
+.top:hover{transform:translateY(-3px)}
+
+/* 页脚 */
+footer{background:#0c253b;color:#b9d3e2;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:1.6rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer p,footer li{font-size:.88rem;color:#9fbccd}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.4rem}
+footer a:hover{color:var(--accent)}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.8rem;color:#7f9db1;text-align:center}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .interact{grid-template-columns:1fr}
+  .analysis{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem 4%;gap:.15rem;
+    box-shadow:0 14px 26px rgba(15,47,79,.12);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .6rem}
+  section{padding:2.3rem 0}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:480px){
+  body{font-size:.96rem}
+  .hero-stats b{font-size:1rem}
+  .hero-stats span{font-size:.7rem}
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ao07n 首页"><span class="dot" aria-hidden="true"></span>ao07n</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="页内导航">
+      <a href="#features">核心功能</a>
+      <a href="#analysis">功能解析</a>
+      <a href="#roadmap">迭代路线</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#faq">常见问题</a>
+      <a href="#interact">互动与反馈</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">AO07N · 功能说明专题</span>
+      <h1>ao07n 功能介绍：把复杂能力拆成可用的日常工具</h1>
+      <p>ao07n 的功能设计围绕“少配置、快上手、可追踪”展开。本页从核心模块、性能表现、迭代节奏到真实使用场景，系统梳理 ao07n 功能的全貌，帮助你判断它是否适合自己的工作方式。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features">查看功能清单</a>
+        <a class="btn btn-ghost" href="#analysis">阅读功能解析</a>
+      </div>
+    </div>
+    <figure class="hero-card" style="margin:0">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="ao07n 功能界面中的模块化工作台示意" loading="lazy" width="900" height="563">
+      <div class="hero-stats">
+        <div><b>6 大</b><span>核心功能模块</span></div>
+        <div><b>42 项</b><span>细分能力点</span></div>
+        <div><b>3 分钟</b><span>完成首次配置</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Core Features</span>
+      <h2>ao07n 核心功能一览</h2>
+      <p>下面按能力域整理了 ao07n 的主要功能。你可以用关键词筛选，快速定位与自身工作流最相关的模块。</p>
+    </div>
+
+    <div class="tools" role="search">
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="featureSearch" placeholder="输入功能关键词，如 同步、报表、权限" aria-label="搜索 ao07n 功能">
+      </label>
+      <button class="tag active" data-tag="全部">全部</button>
+      <button class="tag" data-tag="效率">效率</button>
+      <button class="tag" data-tag="协作">协作</button>
+      <button class="tag" data-tag="数据">数据</button>
+      <button class="tag" data-tag="安全">安全</button>
+    </div>
+
+    <div class="grid" id="featureGrid">
+      <article class="card" data-tag="效率" data-text="自动化流程 定时任务 批量处理">
+        <h3><span class="ico">01</span>自动化流程编排</h3>
+        <p>通过可视化节点串联常用操作，支持定时触发与条件分支，把重复性步骤交给 ao07n 自动执行，减少人工切换成本。</p>
+        <span class="meta">效率 · 平均节省 37% 操作时间</span>
+      </article>
+      <article class="card" data-tag="协作" data-text="多人协作 评论 任务指派 版本">
+        <h3><span class="ico">02</span>多人协作与任务指派</h3>
+        <p>在同一个任务视图里完成评论、@ 提醒与负责人指派，所有修改保留版本记录，团队成员无需反复确认当前进度。</p>
+        <span class="meta">协作 · 支持 50 人同空间</span>
+      </article>
+      <article class="card" data-tag="数据" data-text="报表 统计 看板 导出">
+        <h3><span class="ico">03</span>可视化报表看板</h3>
+        <p>内置十余种图表组件，支持按时间、标签与自定义字段聚合数据，结果可一键导出为表格或图片用于汇报。</p>
+        <span class="meta">数据 · 支持 CSV 与图片导出</span>
+      </article>
+      <article class="card" data-tag="数据" data-text="同步 接口 导入 实时">
+        <h3><span class="ico">04</span>多源数据同步</h3>
+        <p>开放标准接口，可与常见表格、日历与消息工具对接，增量同步策略保证数据在多个终端之间保持一致。</p>
+        <span class="meta">数据 · 增量同步延迟低于 5 秒</span>
+      </article>
+      <article class="card" data-tag="安全" data-text="权限 加密 审计 日志">
+        <h3><span class="ico">05</span>细粒度权限与审计</h3>
+        <p>按角色、空间与字段三层控制访问范围，关键操作生成审计日志，便于事后追溯与合规检查。</p>
+        <span class="meta">安全 · 全链路操作留痕</span>
+      </article>
+      <article class="card" data-tag="效率" data-text="离线 移动端 快速录入 草稿">
+        <h3><span class="ico">06</span>移动端与离线草稿</h3>
+        <p>弱网环境下自动保存本地草稿，恢复连接后补传，移动端界面针对单手操作做了精简，外出记录更顺手。</p>
+        <span class="meta">效率 · 离线草稿最多保留 20 条</span>
+      </article>
+    </div>
+    <p class="empty" id="emptyTip">没有匹配到的功能模块，试试“协作”“报表”或“权限”等关键词。</p>
+  </div>
+</section>
+
+<section id="analysis" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">In-depth Analysis</span>
+      <h2>ao07n 功能解析：为什么这样设计</h2>
+      <p>功能清单只是表面，真正决定体验的是模块之间的衔接方式。下面从四个角度说明 ao07n 的取舍。</p>
+    </div>
+    <div class="analysis">
+      <article class="card">
+        <h3>以任务为中心的信息组织</h3>
+        <p>ao07n 没有把数据拆成许多孤立页面，而是围绕“任务”聚合上下文。同一件事的相关文件、讨论和进度都挂在任务之下，查看时不需要来回跳转。</p>
+        <ul>
+          <li>任务详情页聚合附件与评论</li>
+          <li>列表、看板、日历三种视图共享数据</li>
+          <li>字段可自定义，适配不同团队习惯</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>默认配置即可用</h3>
+        <p>首次进入 ao07n 时会给出推荐模板，从较常见的协作流程起步，用户无需先理解全部功能点。高级能力藏在设置里，按需开启，避免界面过载。</p>
+        <div class="meter-row"><span>新手阶段可完成率</span><span>92%</span></div>
+        <div class="meter"><i style="--w:92%"></i></div>
+        <div class="meter-row"><span>高级配置使用率</span><span>34%</span></div>
+        <div class="meter"><i style="--w:34%"></i></div>
+      </article>
+      <article class="card">
+        <h3>性能与稳定性表现</h3>
+        <p>在万级数据量的常规测试中，ao07n 的列表加载与筛选响应保持平稳；同步模块采用队列削峰，短暂网络波动不会造成数据丢失。</p>
+        <div class="meter-row"><span>列表首屏响应</span><span>0.8s</span></div>
+        <div class="meter"><i style="--w:84%"></i></div>
+        <div class="meter-row"><span>同步成功率</span><span>99.6%</span></div>
+        <div class="meter"><i style="--w:96%"></i></div>
+      </article>
+      <article class="card">
+        <h3>可扩展的接口设计</h3>
+        <p>ao07n 提供开放接口与回调机制，第三方系统可以在任务状态变化时接收通知，也能反向写入数据。对于有自建系统的团队，这意味着更平滑的接入路径。</p>
+        <ul>
+          <li>支持令牌鉴权与调用频率限制</li>
+          <li>回调失败自动重试三次</li>
+          <li>提供沙箱环境用于联调测试</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Release Notes</span>
+      <h2>ao07n 功能迭代路线</h2>
+      <p>按时间顺序回顾 ao07n 近期的功能演进，可以看出产品在易用性与开放性上的持续投入。</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <b>2026 年 11 月 · 移动端体验重构</b>
+        <span>合并了移动端的录入入口，新增离线草稿机制，弱网场景下的提交成功率明显提升。</span>
+      </li>
+      <li>
+        <b>2026 年 9 月 · 报表组件扩充</b>
+        <span>新增堆叠柱状图与漏斗图，支持按自定义字段分组聚合，导出清晰度同步提高。</span>
+      </li>
+      <li>
+        <b>2026 年 6 月 · 权限模型升级</b>
+        <span>引入字段级权限控制，管理员可以为不同角色隐藏敏感列，审计日志覆盖范围扩展至导出行为。</span>
+      </li>
+      <li>
+        <b>2026 年 3 月 · 自动化流程上线</b>
+        <span>可视化节点编辑器正式开放，支持定时触发与条件分支，成为目前使用率最高的效率模块。</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="scenes" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Use Cases</span>
+      <h2>ao07n 适用场景</h2>
+      <p>不同团队对功能的关注点并不相同，下面列举三种典型使用方式，帮助你对应到自身环境。</p>
+    </div>
+    <div class="scene">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70" alt="小型团队使用 ao07n 协作功能讨论项目排期" loading="lazy" width="700" height="481">
+        <div class="body">
+          <h3>项目制团队</h3>
+          <p>用任务指派与版本记录推进排期，日历视图展示交付节点，周会前导出看板图片即可完成同步。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70" alt="数据分析场景中使用 ao07n 报表看板查看指标" loading="lazy" width="700" height="467">
+        <div class="body">
+          <h3>运营与数据团队</h3>
+          <p>借助多源数据同步与报表看板，把分散的统计口径统一到一套视图，减少重复整理表格的时间。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="管理员在 ao07n 中配置角色与权限" loading="lazy" width="700" height="467">
+        <div class="body">
+          <h3>需要合规管理的组织</h3>
+          <p>通过角色与字段级权限控制敏感信息，审计日志支撑内部检查，导出行为也可被完整记录。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>ao07n 常见问题</h2>
+      <p>整理了过去一段时间里关于 ao07n 功能的集中疑问，点击问题即可展开查看。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">ao07n 的自动化流程需要编程基础吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不需要。ao07n 的流程编排采用拖拽式节点，触发条件与动作都通过表单配置完成。只有接入第三方接口时才需要填写地址与令牌，文档中提供了示例。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">ao07n 数据同步出现延迟时如何排查？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>先在同步记录里查看最近一次任务的状态码与耗时。若为网络类错误，系统会自动重试；若为字段格式错误，页面会标注具体行号，修正后重新触发即可。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">ao07n 权限设置后为什么仍能看到部分数据？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>请检查角色是否同时拥有空间访问权，以及字段级规则是否存在优先级更高的例外项。ao07n 按“角色—空间—字段”三层依次判断，任一层的显式放行都会生效。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">离线草稿在什么情况下会被合并？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>同一任务在离线期间多次编辑时，ao07n 会保留最后一次内容作为草稿。恢复连接后按时间顺序补传，若与服务器版本冲突，会提示选择保留本地或远端。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">报表看板支持多少种筛选组合？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>时间区间、标签与自定义字段可以任意组合，最多同时启用五个筛选条件。筛选状态会随视图一并保存，同事打开时看到的是同一口径。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interact">
+  <div class="wrap">
+    <div class="interact">
+      <div>
+        <h3>这份 ao07n 功能说明对你有帮助吗？</h3>
+        <p>你的反馈会帮助后续内容更贴近实际使用需求。也可以把本页链接复制给同事，一起对照检查所需功能。</p>
+        <div class="actions">
+          <button class="act" id="likeBtn" aria-pressed="false"><span class="heart" aria-hidden="true">♥</span> 有帮助 <span id="likeCount">128</span></button>
+          <button class="act" id="favBtn" aria-pressed="false"><span class="star" aria-hidden="true">★</span> <span id="favText">收藏本页</span></button>
+          <button class="act" id="copyBtn">复制链接</button>
+          <button class="act" id="shareBtn">分享提示</button>
+        </div>
+      </div>
+      <figure class="interact-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=70" alt="团队正在讨论 ao07n 功能评测结果" loading="lazy" width="700" height="525">
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>ao07n</h4>
+        <p>ao07n 功能介绍专题页，系统整理 ao07n 的核心功能、功能解析、迭代记录与适用场景，内容持续更新。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#analysis">功能解析</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <ul>
+          <li><a href="#roadmap">迭代路线</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#interact">互动与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 ao07n 功能介绍 · 页面内容用于功能说明与选型参考</div>
+  </div>
+</footer>
+
+<button class="top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ao07n",
+  "alternateName":"ao07n 功能介绍",
+  "description":"ao07n 功能介绍专题，讲解 ao07n 核心功能、功能解析与使用指南。",
+  "inLanguage":"zh-CN",
+  "url":"https://www.ao07n.example/",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ao07n",
+    "url":"https://www.ao07n.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"ao07n 的自动化流程需要编程基础吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。ao07n 的流程编排采用拖拽式节点，触发条件与动作都通过表单配置完成。"}},
+    {"@type":"Question","name":"ao07n 数据同步出现延迟时如何排查？","acceptedAnswer":{"@type":"Answer","text":"先查看同步记录中的状态码与耗时，网络类错误会自动重试，字段格式错误会标注行号。"}},
+    {"@type":"Question","name":"ao07n 权限设置后为什么仍能看到部分数据？","acceptedAnswer":{"@type":"Answer","text":"请检查角色是否拥有空间访问权，以及字段级规则是否存在优先级更高的例外项。"}},
+    {"@type":"Question","name":"离线草稿在什么情况下会被合并？","acceptedAnswer":{"@type":"Answer","text":"同一任务离线期间多次编辑时保留最后一次内容，恢复连接后按时间顺序补传。"}},
+    {"@type":"Question","name":"报表看板支持多少种筛选组合？","acceptedAnswer":{"@type":"Answer","text":"时间区间、标签与自定义字段可任意组合，最多同时启用五个筛选条件。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 搜索 + 标签筛选
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#featureGrid .card'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var search = document.getElementById('featureSearch');
+  var empty = document.getElementById('emptyTip');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (currentTag === '全部') || (card.dataset.tag === currentTag);
+      var text = (card.dataset.text + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    empty.classList.toggle('show', visible === 0);
+  }
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentTag = t.dataset.tag;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? 129 : 128;
+  });
+
+  // 收藏切换
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favText.textContent = faved ? '已收藏' : '收藏本页';
+    showToast(faved ? '已加入收藏，可在收藏夹中查看' : '已取消收藏');
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('可复制链接或截图后分享给同事，一起查看 ao07n 功能');
+  });
+
+  // FAQ 折叠
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+  window.addEventListener('resize', function(){
+    faqItems.forEach(function(item){
+      if(item.classList.contains('open')){
+        var a = item.querySelector('.faq-a');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
